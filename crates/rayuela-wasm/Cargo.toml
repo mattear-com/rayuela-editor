@@ -11,7 +11,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 # PDF generation
-printpdf = { version = "0.9", default-features = false }
+printpdf = { version = "0.14", default-features = false }
 
 wasm-bindgen.workspace = true
 wasm-bindgen-futures.workspace = true

@@ -472,7 +472,7 @@ export function EpubPreviewPanel() {
     const atStart = !location || (location.index === 0 && location.page === 0)
     const atEnd = !!location && !!build && location.index === build.spine.length - 1 && location.page >= location.pages - 1
 
-    const opt = <const T extends string>(values: readonly T[], prefix: string): { value: T; label: string }[] => values.map(v => ({ value: v, label: t(`${prefix}.${v}`) }))
+    const opt = <const T extends string>(values: readonly T[], prefix: string): { value: T; label: string }[] => values.map(v => ({ value: v, label: t(`${prefix}.${v}` as string) }))
 
     return (
         <div className="epv-panel">
