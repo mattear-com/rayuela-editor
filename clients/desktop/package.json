@@ -12,7 +12,7 @@
         "build:appimage": "tauri build --bundles appimage,deb"
     },
     "devDependencies": {
-        "@tauri-apps/cli": "^2.5.0"
+        "@tauri-apps/cli": "^2.13.1"
     },
     "dependencies": {
         "@tauri-apps/api": "^2.5.0",
