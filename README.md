@@ -73,7 +73,7 @@ Ver [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
 
 ## Contribuir
 
-Las contribuciones son bienvenidas: errores, traducciones, formatos de importación y exportación. Leé [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir un pull request.
+Las contribuciones son bienvenidas: errores, traducciones, formatos de importación y exportación. Leé [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir un pull request. Quienes hicieron el proyecto figuran en [AUTHORS](AUTHORS).
 
 ```bash
 make test      # tests del frontend y de los crates

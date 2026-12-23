@@ -661,9 +661,7 @@
         "about": {
             "version": "Version 0.1.0 (Beta)",
             "description": "A distraction-free writing app for novelists",
-            "website": "Website",
-            "terms": "Terms of Service",
-            "privacy": "Privacy Policy",
+            "website": "Source code",
             "madeWith": "Made with love for writers worldwide"
         },
         "help": {

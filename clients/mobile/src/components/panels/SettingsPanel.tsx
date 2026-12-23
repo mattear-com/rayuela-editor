@@ -166,33 +166,7 @@ export function SettingsPanel({ isDark, onToggleTheme }: SettingsPanelProps) {
                         </div>
                     </div>
 
-                    <a
-                        href="https://rayuela.app/terms"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="setting-row"
-                        style={{ textDecoration: 'none', color: 'inherit' }}
-                    >
-                        <div className="setting-content">
-                            <div className="setting-label">Terms of Service</div>
-                            <div className="setting-description">View our terms and conditions</div>
-                        </div>
-                        <span style={{ color: 'var(--color-text-muted)' }}>→</span>
-                    </a>
 
-                    <a
-                        href="https://rayuela.app/privacy"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="setting-row"
-                        style={{ textDecoration: 'none', color: 'inherit' }}
-                    >
-                        <div className="setting-content">
-                            <div className="setting-label">Privacy Policy</div>
-                            <div className="setting-description">How we handle your data</div>
-                        </div>
-                        <span style={{ color: 'var(--color-text-muted)' }}>→</span>
-                    </a>
                 </div>
 
             </div>

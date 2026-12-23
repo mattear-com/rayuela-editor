@@ -661,9 +661,7 @@
         "about": {
             "version": "Versione 0.1.0 (Beta)",
             "description": "Un app di scrittura senza distrazioni per romanzieri",
-            "website": "Sito Web",
-            "terms": "Termini di Servizio",
-            "privacy": "Politica sulla Privacy",
+            "website": "Codice sorgente",
             "madeWith": "Fatto con amore per scrittori di tutto il mondo"
         },
         "help": {

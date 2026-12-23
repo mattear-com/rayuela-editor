@@ -1382,7 +1382,7 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                                     Rayuela Editor
                                 </h2>
                                 <div style={{ fontSize: '1rem', color: 'var(--color-text-muted)', marginBottom: 8 }}>
-                                    Version 0.1.0 (Beta)
+                                    Version 0.8.8
                                 </div>
                                 <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: 24 }}>
                                     A distraction-free writing app for novelists
@@ -1392,7 +1392,7 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                             {/* Links */}
                             <div className="settings-section" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                                 <a
-                                    href="https://rayuela.app"
+                                    href="https://github.com/mattear-com/rayuela-editor"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     style={{
@@ -1408,44 +1408,6 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                                     }}
                                 >
                                     <span>{t('settingsUI.about.website')}</span>
-                                    <span style={{ color: 'var(--color-primary)' }}>→</span>
-                                </a>
-                                <a
-                                    href="https://rayuela.app/terms"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    style={{
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'space-between',
-                                        padding: '14px 16px',
-                                        background: 'var(--color-bg-secondary)',
-                                        borderRadius: 12,
-                                        color: 'var(--color-text)',
-                                        textDecoration: 'none',
-                                        fontSize: '0.9rem',
-                                    }}
-                                >
-                                    <span>{t('settingsUI.about.terms')}</span>
-                                    <span style={{ color: 'var(--color-primary)' }}>→</span>
-                                </a>
-                                <a
-                                    href="https://rayuela.app/privacy"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    style={{
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'space-between',
-                                        padding: '14px 16px',
-                                        background: 'var(--color-bg-secondary)',
-                                        borderRadius: 12,
-                                        color: 'var(--color-text)',
-                                        textDecoration: 'none',
-                                        fontSize: '0.9rem',
-                                    }}
-                                >
-                                    <span>{t('settingsUI.about.privacy')}</span>
                                     <span style={{ color: 'var(--color-primary)' }}>→</span>
                                 </a>
                             </div>
