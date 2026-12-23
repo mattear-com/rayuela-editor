@@ -59,7 +59,7 @@
         "i18next-browser-languagedetector": "^7.2.0",
         "idb": "^8.0.0",
         "jszip": "^3.10.1",
-        "katex": "^0.16.27",
+        "katex": "^0.18.2",
         "lowlight": "^3.3.0",
         "lucide-react": "^0.344.0",
         "mammoth": "^1.11.0",
