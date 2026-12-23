@@ -78,7 +78,7 @@ const findNode = (node: BinderNode, test: (n: BinderNode) => boolean): BinderNod
     return null
 }
 
-describe('Scrivener round trip', () => {
+describe.skipIf(SAMPLES.length === 0)('Scrivener round trip', () => {
     it.each(SAMPLES)('%s: an untouched project is exported byte for byte', async (name) => {
         const { bytes, project, docs } = await load(name)
         const original = await fileMap(await JSZip.loadAsync(bytes))
