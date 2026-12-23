@@ -1382,7 +1382,7 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
                                     Rayuela Editor
                                 </h2>
                                 <div style={{ fontSize: '1rem', color: 'var(--color-text-muted)', marginBottom: 8 }}>
-                                    Version 0.8.8
+                                    Version {__APP_VERSION__}
                                 </div>
                                 <div style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: 24 }}>
                                     A distraction-free writing app for novelists

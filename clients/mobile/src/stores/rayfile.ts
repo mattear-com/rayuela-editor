@@ -162,7 +162,7 @@ export async function exportProject(
     // Insert metadata
     runInsert('INSERT INTO meta VALUES (?, ?)', ['version', '1.0'])
     runInsert('INSERT INTO meta VALUES (?, ?)', ['exported_at', new Date().toISOString()])
-    runInsert('INSERT INTO meta VALUES (?, ?)', ['app_version', '0.1.0'])
+    runInsert('INSERT INTO meta VALUES (?, ?)', ['app_version', __APP_VERSION__])
     runInsert('INSERT INTO meta VALUES (?, ?)', ['encrypted', password ? 'true' : 'false'])
 
     // Insert project

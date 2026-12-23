@@ -2,11 +2,9 @@ name: Build and Release
 
 on:
   push:
+    # Los instaladores se generan al publicar un tag (v1.2.3) o a mano desde Actions.
     tags:
       - 'v*'
-    # Cada push a main genera artifacts (además de los releases por tag).
-    branches:
-      - 'main'
   workflow_dispatch:
 
 jobs:

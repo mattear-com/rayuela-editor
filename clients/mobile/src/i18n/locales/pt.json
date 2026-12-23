@@ -659,7 +659,6 @@
             "videoCritic": "Demo: Bot Crítico em ação"
         },
         "about": {
-            "version": "Versao 0.1.0 (Beta)",
             "description": "Um app de escrita sem distracoes para romancistas",
             "website": "Código-fonte",
             "madeWith": "Feito com amor para escritores do mundo inteiro"
