@@ -79,6 +79,10 @@ Las contribuciones son bienvenidas: errores, traducciones, formatos de importaci
 make test      # tests del frontend y de los crates
 ```
 
+## Hecho con ayuda de Claude Code
+
+Buena parte del código, los tests y la documentación de Rayuela se escribieron con ayuda de [Claude Code](https://claude.com/claude-code), con revisión y decisiones de diseño a cargo de las personas que figuran en [AUTHORS](AUTHORS).
+
 ## Licencia
 
 [MIT](LICENSE). Los diccionarios y las tipografías incluidos conservan sus propias licencias.
