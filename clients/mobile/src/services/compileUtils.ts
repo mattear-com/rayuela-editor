@@ -5,44 +5,6 @@ import { debugLog } from '../utils/debug'
 import { saveAs } from 'file-saver'
 import type { BinderNode, Document } from '../stores/editor'
 import katex from 'katex'
-// @ts-ignore
-import ejs from 'ejs'
-
-// [Antigravity Fix] Workaround for EJS minification issue with Vite
-// When EJS function compilation is used (client: true), the default escapeXML function relies on closure variables
-// that are lost during minification, causing "ReferenceError: a is not defined".
-// We patch render to inject a self-contained escape function.
-const originalRender = ejs.render
-// @ts-ignore - Patching library internals
-ejs.render = function (template: string, data?: any, options?: any) {
-    // If options are missing but data has options (EJS signature is flexible)
-    if (arguments.length === 2 && data && data.client) {
-        options = data;
-    }
-
-    if (options && options.client) {
-        options.escape = function (markup: any) {
-            if (markup == undefined) return '';
-            const str = String(markup);
-            const matchHtml = /[&<>'"]/g;
-            const map: Record<string, string> = {
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#39;'
-            };
-            // @ts-ignore
-            return str.replace(matchHtml, (m) => map[m]);
-        }
-    }
-    // @ts-ignore
-    return originalRender.apply(this, arguments)
-}
-
-// Re-export patched ejs for use by epubCompiler
-export { ejs }
-
 /**
  * Save binary file with native Save As dialog (File System API) or fallback
  */

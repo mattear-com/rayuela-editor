@@ -71,8 +71,6 @@ export function TopBar({
                     {/* User Menu with Goals */}
                     <UserMenu currentWordCount={currentWordCount} />
 
-                    <div className="divider-vertical" style={{ width: 1, height: 20, background: 'var(--color-border)', margin: '0 8px' }} />
-
                 </div>
             </div>
         )
