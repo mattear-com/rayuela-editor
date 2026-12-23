@@ -1,0 +1,129 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+    # Cada push a main genera artifacts (además de los releases por tag).
+    branches:
+      - 'main'
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            target: aarch64-apple-darwin
+            name: macOS-ARM64
+          - platform: macos-latest
+            target: x86_64-apple-darwin
+            name: macOS-Intel
+          - platform: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+            name: Linux
+          - platform: windows-latest
+            target: x86_64-pc-windows-msvc
+            name: Windows
+
+    runs-on: ${{ matrix.platform }}
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: clients/mobile/package-lock.json
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      
+      - name: Install macOS dependencies
+        if: matrix.platform == 'macos-latest'
+        run: brew install create-dmg
+
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          # Remove problematic Microsoft/Azure repos that cause 403 errors
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+          sudo rm -f /etc/apt/sources.list.d/azure-cli.list
+          sudo apt-get update || true
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf rpm
+
+      # El frontend del desktop es clients/mobile (tauri.conf.json →
+      # frontendDist: ../../mobile/dist). Acá solo se instalan las deps: el build
+      # en sí lo dispara `beforeBuildCommand` dentro de tauri-action.
+      - name: Install frontend dependencies
+        run: |
+          cd clients/mobile
+          npm ci
+
+      - name: Install desktop dependencies
+        run: |
+          cd clients/desktop
+          npm ci
+
+      - name: Build Tauri app
+        uses: tauri-apps/tauri-action@v0
+        timeout-minutes: 45
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Apple signing and notarization (macOS only)
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          # Notarización (opcional): definir estos secretos para notarizar el .dmg.
+          # APPLE_ID: ${{ secrets.APPLE_ID }}
+          # APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          # APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        with:
+          projectPath: clients/desktop
+          tauriScript: npm run tauri
+          args: --target ${{ matrix.target }}
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rayuela-${{ matrix.name }}
+          path: |
+            clients/desktop/src-tauri/target/${{ matrix.target }}/release/bundle/**/*.dmg
+            clients/desktop/src-tauri/target/${{ matrix.target }}/release/bundle/**/*.rpm
+            clients/desktop/src-tauri/target/${{ matrix.target }}/release/bundle/**/*.deb
+            clients/desktop/src-tauri/target/${{ matrix.target }}/release/bundle/**/*.AppImage
+            clients/desktop/src-tauri/target/${{ matrix.target }}/release/bundle/**/*.msi
+            clients/desktop/src-tauri/target/${{ matrix.target }}/release/bundle/**/*-setup.exe
+          if-no-files-found: ignore
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: write
+    
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            rayuela-*/**/*.dmg
+            rayuela-*/**/*.rpm
+            rayuela-*/**/*.deb
+            rayuela-*/**/*.AppImage
+            rayuela-*/**/*.msi
+            rayuela-*/**/*-setup.exe
+          draft: true
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

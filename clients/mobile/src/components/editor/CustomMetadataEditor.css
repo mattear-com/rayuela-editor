@@ -1,0 +1,325 @@
+/* =========================================================
+   Custom Metadata Editor — Labels, Keywords, Fields
+   ========================================================= */
+
+.custom-metadata-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Sections */
+.cmd-section {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border, #f0f0f0);
+}
+
+.cmd-section:last-child {
+    border-bottom: none;
+}
+
+.cmd-section-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted, #888);
+    margin-bottom: 8px;
+}
+
+.cmd-add-btn {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 1px dashed var(--color-border, #ccc);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--color-text-muted, #999);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.cmd-add-btn:hover {
+    border-color: var(--color-accent, #8b5cf6);
+    color: var(--color-accent, #8b5cf6);
+    background: var(--color-accent-light, #ede9fe);
+}
+
+.cmd-empty {
+    font-size: 0.72rem;
+    color: var(--color-text-muted, #aaa);
+    font-style: italic;
+}
+
+/* Labels grid */
+.labels-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.label-chip {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border: 1px solid var(--color-border, #ddd);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--color-text-muted, #666);
+    font-size: 0.68rem;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.label-chip:hover {
+    border-color: var(--label-color);
+}
+
+.label-chip.active {
+    background: var(--label-color);
+    border-color: var(--label-color);
+    color: white;
+    font-weight: 600;
+}
+
+.label-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.label-chip.active .label-dot {
+    background: white !important;
+}
+
+/* Color picker */
+.color-picker-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin: 6px 0;
+}
+
+.color-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.color-swatch:hover {
+    transform: scale(1.15);
+}
+
+.color-swatch.active {
+    border-color: var(--color-text, #333);
+    box-shadow: 0 0 0 1px white inset;
+}
+
+/* Keywords */
+.keywords-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+}
+
+.keyword-chip {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 7px;
+    background: var(--color-bg, #f5f5f5);
+    border: 1px solid var(--color-border, #e0e0e0);
+    border-radius: 4px;
+    font-size: 0.68rem;
+    color: var(--color-text, #555);
+}
+
+.keyword-chip button {
+    display: flex;
+    align-items: center;
+    border: none;
+    background: none;
+    color: var(--color-text-muted, #999);
+    cursor: pointer;
+    padding: 0;
+}
+
+.keyword-chip button:hover {
+    color: #ef4444;
+}
+
+.keyword-input-row {
+    flex: 1;
+    min-width: 80px;
+}
+
+.keyword-input {
+    width: 100%;
+    padding: 2px 6px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    font-size: 0.7rem;
+    color: var(--color-text, #333);
+    outline: none;
+}
+
+.keyword-input:focus {
+    border-color: var(--color-accent, #8b5cf6);
+    background: var(--color-surface, #fff);
+}
+
+/* Custom Fields */
+.custom-field-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+}
+
+.field-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--color-text, #555);
+    min-width: 80px;
+    flex-shrink: 0;
+}
+
+.field-input-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cmd-input {
+    flex: 1;
+    padding: 4px 8px;
+    border: 1px solid var(--color-border, #ddd);
+    border-radius: 6px;
+    background: var(--color-surface, #fff);
+    color: var(--color-text, #333);
+    font-size: 0.72rem;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.cmd-input:focus {
+    border-color: var(--color-accent, #8b5cf6);
+}
+
+.cmd-select {
+    flex: 1;
+    padding: 4px 8px;
+    border: 1px solid var(--color-border, #ddd);
+    border-radius: 6px;
+    background: var(--color-surface, #fff);
+    color: var(--color-text, #333);
+    font-size: 0.72rem;
+    outline: none;
+}
+
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.checkbox-wrapper input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--color-accent, #8b5cf6);
+    cursor: pointer;
+}
+
+.field-delete {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--color-text-muted, #bbb);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.field-delete:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+/* Add form */
+.cmd-add-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    margin-top: 6px;
+    background: var(--color-bg, #fafafa);
+    border: 1px solid var(--color-border, #e0e0e0);
+    border-radius: 8px;
+}
+
+.cmd-form-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.btn-add {
+    padding: 4px 12px;
+    border: none;
+    border-radius: 6px;
+    background: var(--color-accent, #8b5cf6);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-add:hover {
+    background: #7c3aed;
+}
+
+.btn-cancel {
+    padding: 4px 12px;
+    border: 1px solid var(--color-border, #ddd);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-muted, #888);
+    font-size: 0.7rem;
+    cursor: pointer;
+}
+
+/* Dark theme */
+[data-theme="dark"] .cmd-input,
+[data-theme="dark"] .cmd-select {
+    background: var(--color-bg-dark, #1a1a1a);
+    border-color: var(--color-border-dark, #333);
+    color: var(--color-text, #ddd);
+}
+
+[data-theme="dark"] .keyword-chip {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--color-border-dark, #333);
+}
+
+[data-theme="dark"] .cmd-add-form {
+    background: var(--color-bg-dark, #1a1a1a);
+    border-color: var(--color-border-dark, #333);
+}

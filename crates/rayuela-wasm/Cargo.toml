@@ -1,0 +1,36 @@
+[package]
+name = "rayuela-wasm"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "WebAssembly bindings for Rayuela Editor"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# PDF generation
+printpdf = { version = "0.9", default-features = false }
+
+wasm-bindgen.workspace = true
+wasm-bindgen-futures.workspace = true
+js-sys.workspace = true
+console_error_panic_hook.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde-wasm-bindgen = "0.6"
+
+[dependencies.web-sys]
+workspace = true
+features = [
+    "console",
+    "Window",
+    "Navigator",
+    "StorageManager",
+    "FileSystemDirectoryHandle",
+    "FileSystemFileHandle",
+]
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"

@@ -1,0 +1,21 @@
+{
+    "name": "rayuela-desktop",
+    "private": true,
+    "version": "0.8.8",
+    "type": "module",
+    "scripts": {
+        "tauri": "tauri",
+        "dev": "tauri dev",
+        "build": "tauri build",
+        "build:dmg": "tauri build --bundles dmg",
+        "build:msi": "tauri build --bundles msi,nsis",
+        "build:appimage": "tauri build --bundles appimage,deb"
+    },
+    "devDependencies": {
+        "@tauri-apps/cli": "^2.5.0"
+    },
+    "dependencies": {
+        "@tauri-apps/api": "^2.5.0",
+        "@tauri-apps/plugin-shell": "^2.3.4"
+    }
+}

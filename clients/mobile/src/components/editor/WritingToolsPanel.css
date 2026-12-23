@@ -1,0 +1,403 @@
+/* =========================================================
+   Writing Tools Panel — writing features
+   ========================================================= */
+
+.writing-tools-panel {
+    position: absolute;
+    top: 44px;
+    right: 8px;
+    width: 280px;
+    background: var(--color-surface, #fff);
+    border: 1px solid var(--color-border, #e0e0e0);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+    z-index: 100;
+    animation: wtSlideIn 0.2s ease;
+    overflow: hidden;
+}
+
+@keyframes wtSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.writing-tools-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-text, #222);
+    border-bottom: 1px solid var(--color-border, #eee);
+    background: var(--color-bg, #fafafa);
+}
+
+.writing-tools-close {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-muted, #999);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.writing-tools-close:hover {
+    background: var(--color-hover, #f0f0f0);
+    color: var(--color-text, #222);
+}
+
+/* Sections */
+.writing-tools-section {
+    padding: 12px;
+    border-bottom: 1px solid var(--color-border, #f0f0f0);
+}
+
+.writing-tools-section:last-child {
+    border-bottom: none;
+}
+
+.writing-tools-section-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted, #888);
+    margin-bottom: 8px;
+}
+
+.writing-tools-section-actions {
+    display: flex;
+    margin-left: auto;
+    gap: 2px;
+}
+
+.wt-mini-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--color-text-muted, #999);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.wt-mini-btn:hover {
+    background: var(--color-hover, #f0f0f0);
+    color: var(--color-text, #222);
+}
+
+.wt-mini-btn.danger:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+/* Revision buttons */
+.revision-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+.revision-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--rev-bg);
+    color: var(--color-text, #333);
+    font-size: 0.7rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex: 1;
+    justify-content: center;
+}
+
+.revision-btn:hover {
+    border-color: var(--rev-color);
+    box-shadow: 0 0 0 1px var(--rev-color);
+}
+
+.revision-btn.active {
+    border-color: var(--rev-color);
+    box-shadow: 0 0 0 2px var(--rev-color);
+    font-weight: 700;
+}
+
+.revision-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.revision-label {
+    white-space: nowrap;
+    font-size: 0.65rem;
+}
+
+/* Linguistic Focus buttons */
+.linguistic-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+.linguistic-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    border: 1px solid var(--color-border, #ddd);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text-muted, #666);
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex: 1;
+    justify-content: center;
+}
+
+.linguistic-btn:hover {
+    background: var(--color-hover, #f5f5f5);
+    border-color: var(--color-accent, #8b5cf6);
+    color: var(--color-text, #333);
+}
+
+.linguistic-btn.active {
+    background: var(--color-accent-light, #ede9fe);
+    border-color: var(--color-accent, #8b5cf6);
+    color: var(--color-accent, #8b5cf6);
+    font-weight: 600;
+}
+
+/* Hints */
+.writing-tools-hint {
+    margin: 8px 0 0;
+    padding: 6px 8px;
+    background: var(--color-bg, #f9f9f9);
+    border-radius: 6px;
+    font-size: 0.7rem;
+    color: var(--color-text-muted, #666);
+    line-height: 1.4;
+}
+
+/* --- Linguistic Focus CSS Effects --- */
+/* JS scans paragraphs and sets data-has-dialogue="true"|"false" */
+
+/* Dialogue mode: dim narration (paragraphs WITHOUT dialogue) */
+.linguistic-dialogue .ProseMirror p[data-has-dialogue="false"],
+.linguistic-dialogue .ProseMirror li[data-has-dialogue="false"] {
+    opacity: 0.2;
+    transition: opacity 0.3s ease;
+}
+
+/* Keep dialogue paragraphs fully visible */
+.linguistic-dialogue .ProseMirror p[data-has-dialogue="true"],
+.linguistic-dialogue .ProseMirror li[data-has-dialogue="true"] {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* Narration mode: dim dialogue (paragraphs WITH dialogue) */
+.linguistic-narration .ProseMirror p[data-has-dialogue="true"],
+.linguistic-narration .ProseMirror li[data-has-dialogue="true"] {
+    opacity: 0.2;
+    transition: opacity 0.3s ease;
+}
+
+/* Keep narration paragraphs fully visible */
+.linguistic-narration .ProseMirror p[data-has-dialogue="false"],
+.linguistic-narration .ProseMirror li[data-has-dialogue="false"] {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* Hover restores readability for any dimmed paragraph */
+.linguistic-dialogue .ProseMirror p:hover,
+.linguistic-dialogue .ProseMirror li:hover,
+.linguistic-narration .ProseMirror p:hover,
+.linguistic-narration .ProseMirror li:hover {
+    opacity: 1 !important;
+}
+
+/* When editing (has cursor), show full opacity */
+.linguistic-dialogue .ProseMirror p.has-focus,
+.linguistic-narration .ProseMirror p.has-focus {
+    opacity: 1 !important;
+}
+
+/* --- Hide revisions toggle --- */
+.hide-revisions .revision-mark {
+    background-color: transparent !important;
+    border-bottom-color: transparent !important;
+}
+
+/* --- Confirm Modal --- */
+.wt-confirm-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    animation: wtFadeIn 0.15s ease;
+}
+
+@keyframes wtFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.wt-confirm-modal {
+    background: var(--color-surface, #fff);
+    border-radius: 16px;
+    padding: 24px;
+    width: 320px;
+    max-width: 90vw;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    animation: wtModalSlide 0.2s ease;
+}
+
+@keyframes wtModalSlide {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.wt-confirm-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: rgba(239, 68, 68, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    color: #ef4444;
+}
+
+.wt-confirm-modal h4 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text, #222);
+}
+
+.wt-confirm-modal p {
+    margin: 0 0 20px;
+    font-size: 0.82rem;
+    color: var(--color-text-muted, #666);
+    line-height: 1.4;
+}
+
+.wt-confirm-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.wt-confirm-btn {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.wt-confirm-btn.cancel {
+    background: var(--color-hover, #f0f0f0);
+    color: var(--color-text-muted, #666);
+}
+
+.wt-confirm-btn.cancel:hover {
+    background: var(--color-border, #e0e0e0);
+    color: var(--color-text, #333);
+}
+
+.wt-confirm-btn.confirm {
+    background: #ef4444;
+    color: white;
+}
+
+.wt-confirm-btn.confirm:hover {
+    background: #dc2626;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+/* Dark theme */
+[data-theme="dark"] .writing-tools-panel {
+    background: var(--color-surface-dark, #1e1e1e);
+    border-color: var(--color-border-dark, #333);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .writing-tools-header {
+    background: var(--color-bg-dark, #181818);
+    border-color: var(--color-border-dark, #333);
+}
+
+[data-theme="dark"] .writing-tools-hint {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .wt-confirm-modal {
+    background: var(--color-surface-dark, #1e1e1e);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .wt-confirm-modal h4 {
+    color: var(--color-text-dark, #eee);
+}
+
+[data-theme="dark"] .wt-confirm-btn.cancel {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-text-muted-dark, #999);
+}
+
+[data-theme="dark"] .wt-confirm-btn.cancel:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--color-text-dark, #eee);
+}

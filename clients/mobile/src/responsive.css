@@ -1,0 +1,466 @@
+/* Tablet/Desktop Responsive Layout */
+@media (min-width: 768px) {
+
+    /* Main Shell becomes a flex/grid container */
+    .mobile-shell {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    /* Panel Container becomes the main split view */
+    .panel-container {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Disable the sliding transformation - use flex for layout */
+    .panel-wrapper {
+        display: flex;
+        width: 100% !important;
+        height: 100%;
+        transform: none !important;
+    }
+
+    .panel {
+        position: relative;
+        height: 100%;
+        border-right: 1px solid var(--color-border);
+        overflow: hidden;
+        /* Flex behavior defaults */
+        flex-shrink: 0;
+        width: auto !important;
+        /* Allow flex sizing to take over */
+    }
+
+    /* By default hide all side panels */
+    .panel-left,
+    .panel-right {
+        display: none;
+    }
+
+    /* === CLASSIC LAYOUT: 3-column grid (Binder | Editor | Context) === */
+
+    /* Base classic styles (shared by all classic- variants) */
+    .panel-container[data-active-side^="classic"] .panel-wrapper {
+        display: grid !important;
+        transform: none !important;
+        width: 100% !important;
+        height: 100%;
+        position: relative;
+    }
+
+    /* --- classic: All 3 panels visible --- */
+    .panel-container[data-active-side="classic"] .panel-wrapper {
+        grid-template-columns: var(--left-panel-width, 25%) 1fr var(--right-panel-width, 30%);
+        grid-template-rows: 1fr;
+    }
+
+    .panel-container[data-active-side="classic"] .panel-left {
+        display: block;
+        grid-column: 1;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+        border-right: 1px solid var(--color-border);
+    }
+
+    .panel-container[data-active-side="classic"] .panel-center {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+        min-width: 0;
+    }
+
+    .panel-container[data-active-side="classic"] .panel-right {
+        display: block;
+        grid-column: 3;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+        border-left: 1px solid var(--color-border);
+    }
+
+    /* --- classic-no-left: Binder hidden --- */
+    .panel-container[data-active-side="classic-no-left"] .panel-wrapper {
+        grid-template-columns: 1fr var(--right-panel-width, 30%);
+        grid-template-rows: 1fr;
+    }
+
+    .panel-container[data-active-side="classic-no-left"] .panel-left {
+        display: none !important;
+    }
+
+    .panel-container[data-active-side="classic-no-left"] .panel-center {
+        display: block;
+        grid-column: 1;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+        min-width: 0;
+    }
+
+    .panel-container[data-active-side="classic-no-left"] .panel-right {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+        border-left: 1px solid var(--color-border);
+    }
+
+    /* --- classic-no-right: Context hidden --- */
+    .panel-container[data-active-side="classic-no-right"] .panel-wrapper {
+        grid-template-columns: var(--left-panel-width, 25%) 1fr;
+        grid-template-rows: 1fr;
+    }
+
+    .panel-container[data-active-side="classic-no-right"] .panel-left {
+        display: block;
+        grid-column: 1;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+        border-right: 1px solid var(--color-border);
+    }
+
+    .panel-container[data-active-side="classic-no-right"] .panel-center {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+        min-width: 0;
+    }
+
+    .panel-container[data-active-side="classic-no-right"] .panel-right {
+        display: none !important;
+    }
+
+    /* --- classic-editor-only: Both side panels hidden --- */
+    .panel-container[data-active-side="classic-editor-only"] .panel-wrapper {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+    }
+
+    .panel-container[data-active-side="classic-editor-only"] .panel-left {
+        display: none !important;
+    }
+
+    .panel-container[data-active-side="classic-editor-only"] .panel-center {
+        display: block;
+        grid-column: 1;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+    }
+
+    .panel-container[data-active-side="classic-editor-only"] .panel-right {
+        display: none !important;
+    }
+
+    /* --- classic-context-only: Editor + Binder hidden, Context fills all --- */
+    .panel-container[data-active-side="classic-context-only"] .panel-wrapper {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+    }
+
+    .panel-container[data-active-side="classic-context-only"] .panel-left {
+        display: none !important;
+    }
+
+    .panel-container[data-active-side="classic-context-only"] .panel-center {
+        display: none !important;
+    }
+
+    .panel-container[data-active-side="classic-context-only"] .panel-right {
+        display: block;
+        grid-column: 1;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+    }
+
+    /* --- classic-context-with-binder: Binder + Context, Editor hidden --- */
+    .panel-container[data-active-side="classic-context-with-binder"] .panel-wrapper {
+        grid-template-columns: var(--left-panel-width, 25%) 1fr;
+        grid-template-rows: 1fr;
+    }
+
+    .panel-container[data-active-side="classic-context-with-binder"] .panel-left {
+        display: block;
+        grid-column: 1;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+        border-right: 1px solid var(--color-border);
+    }
+
+    .panel-container[data-active-side="classic-context-with-binder"] .panel-center {
+        display: none !important;
+    }
+
+    .panel-container[data-active-side="classic-context-with-binder"] .panel-right {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+    }
+
+    /* Hide Mobile Navigation elements */
+    .panel-indicator {
+        display: none !important;
+    }
+
+    /* TopBar Adjustments */
+    .top-bar {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+/* === OUTLOOK LAYOUT MODE === */
+@media (min-width: 768px) {
+
+    /* Base outlook styles (shared by all outlook- variants) */
+    .panel-container[data-active-side^="outlook"] .panel-wrapper {
+        display: grid !important;
+        transform: none !important;
+        width: 100% !important;
+        height: 100%;
+        position: relative;
+    }
+
+    /* Horizontal resize handle - positioned absolutely at the split boundary */
+    .panel-container[data-active-side="outlook"] .resize-handle-horizontal,
+    .panel-container[data-active-side="outlook-no-left"] .resize-handle-horizontal {
+        position: absolute;
+        z-index: 100;
+        top: calc(var(--outlook-top, 60%) - 2px);
+        height: 4px;
+        width: auto;
+    }
+
+    .panel-container[data-active-side="outlook"] .resize-handle-horizontal {
+        left: var(--left-panel-width, 25%);
+        right: 0;
+    }
+
+    .panel-container[data-active-side="outlook-no-left"] .resize-handle-horizontal {
+        left: 0;
+        right: 0;
+    }
+
+    /* --- Full outlook: Binder + Editor + Context --- */
+    .panel-container[data-active-side="outlook"] .panel-wrapper {
+        grid-template-columns: var(--left-panel-width, 25%) 1fr;
+        grid-template-rows: var(--outlook-top, 60%) var(--outlook-bottom, 40%);
+    }
+
+    .panel-container[data-active-side="outlook"] .panel-left {
+        display: block;
+        grid-column: 1;
+        grid-row: 1 / -1;
+        width: auto !important;
+        overflow: hidden;
+        border-right: 1px solid var(--color-border);
+    }
+
+    .panel-container[data-active-side="outlook"] .panel-center {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+        min-height: 0;
+    }
+
+    .panel-container[data-active-side="outlook"] .panel-right {
+        display: block;
+        grid-column: 2;
+        grid-row: 2;
+        width: auto !important;
+        overflow: hidden;
+        min-height: 0;
+        border-top: 1px solid var(--color-border);
+    }
+
+    /* --- outlook-no-left: Binder hidden --- */
+    .panel-container[data-active-side="outlook-no-left"] .panel-wrapper {
+        grid-template-columns: 1fr;
+        grid-template-rows: var(--outlook-top, 60%) var(--outlook-bottom, 40%);
+    }
+
+    .panel-container[data-active-side="outlook-no-left"] .panel-left {
+        display: none !important;
+    }
+
+    .panel-container[data-active-side="outlook-no-left"] .panel-center {
+        display: block;
+        grid-column: 1;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+        min-height: 0;
+    }
+
+    .panel-container[data-active-side="outlook-no-left"] .panel-right {
+        display: block;
+        grid-column: 1;
+        grid-row: 2;
+        width: auto !important;
+        overflow: hidden;
+        min-height: 0;
+        border-top: 1px solid var(--color-border);
+    }
+
+    /* --- outlook-no-bottom: Context hidden --- */
+    .panel-container[data-active-side="outlook-no-bottom"] .panel-wrapper {
+        grid-template-columns: var(--left-panel-width, 25%) 1fr;
+        grid-template-rows: 1fr;
+    }
+
+    .panel-container[data-active-side="outlook-no-bottom"] .panel-left {
+        display: block;
+        grid-column: 1;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+        border-right: 1px solid var(--color-border);
+    }
+
+    .panel-container[data-active-side="outlook-no-bottom"] .panel-center {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+        min-height: 0;
+    }
+
+    .panel-container[data-active-side="outlook-no-bottom"] .panel-right {
+        display: none !important;
+    }
+
+    /* --- outlook-editor-only: Both panels hidden --- */
+    .panel-container[data-active-side="outlook-editor-only"] .panel-wrapper {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+    }
+
+    .panel-container[data-active-side="outlook-editor-only"] .panel-left {
+        display: none !important;
+    }
+
+    .panel-container[data-active-side="outlook-editor-only"] .panel-center {
+        display: block;
+        grid-column: 1;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+    }
+
+    .panel-container[data-active-side="outlook-editor-only"] .panel-right {
+        display: none !important;
+    }
+
+    /* --- outlook-context-only: Editor + Binder hidden, Context fills all --- */
+    .panel-container[data-active-side="outlook-context-only"] .panel-wrapper {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+    }
+
+    .panel-container[data-active-side="outlook-context-only"] .panel-left {
+        display: none !important;
+    }
+
+    .panel-container[data-active-side="outlook-context-only"] .panel-center {
+        display: none !important;
+    }
+
+    .panel-container[data-active-side="outlook-context-only"] .panel-right {
+        display: block;
+        grid-column: 1;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+    }
+
+    /* --- outlook-context-only-with-binder: Binder left + Context fills right --- */
+    .panel-container[data-active-side="outlook-context-only-with-binder"] .panel-wrapper {
+        grid-template-columns: var(--left-panel-width, 25%) 1fr;
+        grid-template-rows: 1fr;
+    }
+
+    .panel-container[data-active-side="outlook-context-only-with-binder"] .panel-left {
+        display: block;
+        grid-column: 1;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+        border-right: 1px solid var(--color-border);
+    }
+
+    .panel-container[data-active-side="outlook-context-only-with-binder"] .panel-center {
+        display: none !important;
+    }
+
+    .panel-container[data-active-side="outlook-context-only-with-binder"] .panel-right {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        width: auto !important;
+        overflow: hidden;
+    }
+
+    /* === SWAPPED OUTLOOK: Context on top, Editor on bottom === */
+
+    /* Full outlook swapped */
+    .panel-container[data-active-side="outlook"][data-outlook-swapped="true"] .panel-center {
+        grid-row: 2;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .panel-container[data-active-side="outlook"][data-outlook-swapped="true"] .panel-right {
+        grid-row: 1;
+        border-top: none;
+    }
+
+    /* Outlook-no-left swapped */
+    .panel-container[data-active-side="outlook-no-left"][data-outlook-swapped="true"] .panel-center {
+        grid-row: 2;
+        border-top: 1px solid var(--color-border);
+    }
+
+    .panel-container[data-active-side="outlook-no-left"][data-outlook-swapped="true"] .panel-right {
+        grid-row: 1;
+        border-top: none;
+    }
+
+    /* === SWAPPED CLASSIC: Context before Editor (columns swapped) === */
+
+    /* Full classic swapped: Binder | Context | Editor */
+    .panel-container[data-active-side="classic"][data-outlook-swapped="true"] .panel-center {
+        grid-column: 3;
+        border-left: 1px solid var(--color-border);
+    }
+
+    .panel-container[data-active-side="classic"][data-outlook-swapped="true"] .panel-right {
+        grid-column: 2;
+        border-left: none;
+    }
+
+    /* Classic-no-left swapped: Context | Editor */
+    .panel-container[data-active-side="classic-no-left"][data-outlook-swapped="true"] .panel-center {
+        grid-column: 2;
+    }
+
+    .panel-container[data-active-side="classic-no-left"][data-outlook-swapped="true"] .panel-right {
+        grid-column: 1;
+        border-left: none;
+    }
+}

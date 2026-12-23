@@ -1,0 +1,429 @@
+/*
+ * Screenplay format
+ *
+ * One 12pt Courier character is 1/10 inch wide, so the industry layout is written in `ch`:
+ * 60ch text column (1.5"–7.5"), dialogue 10ch in / 35ch wide, parenthetical 15ch in / 25ch
+ * wide, character cue 20ch in. The percentages keep the same proportions on narrow screens.
+ *
+ * .ProseMirror p[data-sp]  → paragraphs of the editor
+ * .sp-el                    → the same elements in the preview / print view
+ */
+
+.tiptap-container .ProseMirror p[data-sp],
+.sp-el {
+    font-family: 'Courier Prime', 'Courier Final Draft', 'Courier New', Courier, monospace !important;
+    line-height: 1.25 !important;
+    text-indent: 0 !important;
+    text-align: left;
+    margin: 1em 0 0 0;
+    max-width: min(60ch, 100%);
+    font-variant-ligatures: none;
+    hyphens: manual;
+    letter-spacing: 0;
+}
+
+.tiptap-container .ProseMirror p[data-sp]:first-child,
+.sp-el:first-child {
+    margin-top: 0;
+}
+
+.tiptap-container .ProseMirror p[data-sp="scene-heading"],
+.sp-el.sp-scene-heading,
+.tiptap-container .ProseMirror p[data-sp="shot"],
+.sp-el.sp-shot {
+    text-transform: uppercase;
+    margin-top: 2em;
+}
+
+.tiptap-container .ProseMirror p[data-sp="character"],
+.sp-el.sp-character {
+    text-transform: uppercase;
+    margin-left: min(20ch, 33.33%);
+    max-width: min(37ch, 62%);
+}
+
+.tiptap-container .ProseMirror p[data-sp="dialogue"],
+.sp-el.sp-dialogue,
+.tiptap-container .ProseMirror p[data-sp="lyrics"],
+.sp-el.sp-lyrics {
+    margin-top: 0;
+    margin-left: min(10ch, 16.67%);
+    max-width: min(35ch, 58.33%);
+}
+
+.tiptap-container .ProseMirror p[data-sp="lyrics"],
+.sp-el.sp-lyrics {
+    text-transform: uppercase;
+}
+
+.tiptap-container .ProseMirror p[data-sp="parenthetical"],
+.sp-el.sp-parenthetical {
+    margin-top: 0;
+    margin-left: min(15ch, 25%);
+    max-width: min(25ch, 41.67%);
+}
+
+.tiptap-container .ProseMirror p[data-sp="transition"],
+.sp-el.sp-transition {
+    text-transform: uppercase;
+    text-align: right;
+    max-width: min(56ch, 93.33%);
+}
+
+.tiptap-container .ProseMirror p[data-sp="general"],
+.sp-el.sp-general,
+.tiptap-container .ProseMirror p[data-sp="cast-list"],
+.sp-el.sp-cast-list {
+    margin-top: 0;
+}
+
+.tiptap-container .ProseMirror p[data-sp="cast-list"],
+.sp-el.sp-cast-list {
+    text-transform: uppercase;
+}
+
+.tiptap-container .ProseMirror p[data-sp="new-act"],
+.sp-el.sp-new-act,
+.tiptap-container .ProseMirror p[data-sp="end-of-act"],
+.sp-el.sp-end-of-act,
+.tiptap-container .ProseMirror p[data-sp="show-ep-title"],
+.sp-el.sp-show-ep-title {
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: underline;
+    margin-top: 2em;
+}
+
+/* Dual dialogue: two half-width columns (stacked in the editor, side by side in the preview) */
+.tiptap-container .ProseMirror p[data-sp][data-sp-dual] {
+    max-width: min(28ch, 46.67%);
+    margin-left: 0;
+}
+
+.tiptap-container .ProseMirror p[data-sp][data-sp-dual="right"] {
+    margin-left: min(32ch, 53.33%);
+}
+
+.tiptap-container .ProseMirror p[data-sp="character"][data-sp-dual] {
+    padding-left: min(8ch, 13%);
+}
+
+.tiptap-container .ProseMirror p[data-sp="parenthetical"][data-sp-dual] {
+    padding-left: min(4ch, 6.5%);
+}
+
+/* Scene number in the left margin */
+.tiptap-container .ProseMirror p[data-sp-number]::before,
+.sp-el[data-number]::before {
+    content: attr(data-sp-number);
+    position: absolute;
+    left: -5ch;
+    width: 4ch;
+    text-align: right;
+    opacity: 0.55;
+    pointer-events: none;
+    user-select: none;
+}
+
+.sp-el[data-number]::before {
+    content: attr(data-number);
+}
+
+/* Script note attached to the paragraph (text in the native tooltip) */
+.tiptap-container .ProseMirror p[data-sp-note] {
+    box-shadow: 3px 0 0 0 rgba(217, 164, 6, 0.75);
+    padding-right: 0.5ch;
+    cursor: help;
+}
+
+/* Hint on the empty line being written */
+.tiptap-container .ProseMirror p[data-sp][data-sp-hint]::before {
+    content: attr(data-sp-hint);
+    position: static;
+    float: left;
+    height: 0;
+    width: auto;
+    opacity: 0.32;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Character name completion */
+.tiptap-container .ProseMirror .sp-ghost {
+    opacity: 0.38;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Small-screen pages have no room for a 5ch gutter */
+@media (max-width: 640px) {
+    .tiptap-container .ProseMirror p[data-sp-number]::before {
+        left: -3.2ch;
+        width: 3ch;
+        font-size: 0.75em;
+    }
+}
+
+/* ------------------------------------------------------------ */
+/* Element indicator                                            */
+/* ------------------------------------------------------------ */
+
+/* Sits in the bottom-right corner of the writing area (the right side of a script is mostly
+   empty). The margins place it inside the scroller's bottom padding without adding scroll. */
+.sp-indicator {
+    position: sticky;
+    bottom: 14px;
+    align-self: flex-end;
+    height: 0;
+    margin-top: 46px;
+    margin-bottom: -46px;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    overflow: visible;
+}
+
+.sp-indicator[hidden] {
+    display: none;
+}
+
+.sp-indicator-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    padding: 4px 10px;
+    border: 1px solid var(--color-border, rgba(128, 128, 128, 0.3));
+    border-radius: 999px;
+    background: var(--color-bg, #fff);
+    color: var(--color-text-muted, #666);
+    font: 500 12px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+    cursor: pointer;
+    opacity: 0.7;
+    white-space: nowrap;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    transition: opacity 0.15s ease;
+}
+
+.sp-indicator-pill:hover,
+.sp-indicator.is-open .sp-indicator-pill {
+    opacity: 1;
+    color: var(--color-text, #222);
+}
+
+.sp-indicator-chevron {
+    width: 0;
+    height: 0;
+    border-left: 3.5px solid transparent;
+    border-right: 3.5px solid transparent;
+    border-bottom: 4px solid currentColor;
+    opacity: 0.7;
+}
+
+.sp-indicator-menu {
+    flex: none;
+    min-width: 220px;
+    margin-bottom: 6px;
+    padding: 4px;
+    border: 1px solid var(--color-border, rgba(128, 128, 128, 0.3));
+    border-radius: 10px;
+    background: var(--color-bg, #fff);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+
+.sp-indicator-menu[hidden] {
+    display: none;
+}
+
+.sp-indicator-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text, #222);
+    font: 400 13px/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sp-indicator-item:hover {
+    background: var(--color-bg-secondary, rgba(128, 128, 128, 0.12));
+}
+
+.sp-indicator-item.is-active {
+    font-weight: 600;
+}
+
+.sp-indicator-hint {
+    color: var(--color-text-muted, #888);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.sp-indicator-divider {
+    height: 1px;
+    margin: 4px 6px;
+    background: var(--color-border, rgba(128, 128, 128, 0.25));
+}
+
+/* ------------------------------------------------------------ */
+/* Preview / print page                                         */
+/* ------------------------------------------------------------ */
+
+.sp-page {
+    box-sizing: content-box;
+    width: 60ch;
+    max-width: calc(100% - 48px);
+    margin: 0 auto;
+    padding: 6ch 6ch 6ch 9ch;
+    background: #fff;
+    color: #000;
+    font: 12pt/1.25 'Courier Prime', 'Courier Final Draft', 'Courier New', Courier, monospace;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.sp-page .sp-el {
+    position: relative;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.sp-page .sp-page-break {
+    margin: 2em -6ch 2em -9ch;
+    border: none;
+    border-top: 1px dashed rgba(0, 0, 0, 0.3);
+}
+
+.sp-page .sp-dual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4ch;
+    margin-top: 1em;
+}
+
+.sp-page .sp-dual .sp-el {
+    margin-left: 0;
+    max-width: 100%;
+}
+
+.sp-page .sp-dual .sp-el.sp-character {
+    margin-top: 0;
+    padding-left: 8ch;
+}
+
+.sp-page .sp-dual .sp-el.sp-parenthetical {
+    padding-left: 4ch;
+}
+
+.sp-title-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 34ch;
+    margin-bottom: 4em;
+    padding-bottom: 2em;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.3);
+    white-space: pre-wrap;
+}
+
+.sp-title-page .sp-title-main {
+    margin-top: 8ch;
+    text-align: center;
+}
+
+.sp-title-page .sp-title-name {
+    text-transform: uppercase;
+    text-decoration: underline;
+}
+
+.sp-title-page .sp-title-credit {
+    margin-top: 3em;
+}
+
+.sp-title-page .sp-title-author {
+    margin-top: 1em;
+}
+
+.sp-title-page .sp-title-source {
+    margin-top: 3em;
+}
+
+.sp-title-page .sp-title-foot {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 4ch;
+}
+
+.sp-title-page .sp-title-date {
+    text-align: right;
+    margin-left: auto;
+}
+
+/* Title page fields of the preview dialog */
+.sp-titlepage-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    padding: 12px 20px 14px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg-secondary);
+}
+
+.sp-titlepage-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+.sp-titlepage-form input,
+.sp-titlepage-form textarea {
+    padding: 6px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.875rem;
+    resize: vertical;
+}
+
+.sp-preview-link {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sp-preview-link:hover,
+.sp-preview-link.is-active {
+    color: var(--color-text);
+    background: var(--color-bg-secondary);
+}
+
+@media (max-width: 640px) {
+    .sp-page {
+        padding: 3ch 2ch 3ch 4ch;
+        max-width: calc(100% - 16px);
+        font-size: 10pt;
+    }
+
+    .sp-titlepage-form {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "rayuela-wasm",
+  "type": "module",
+  "collaborators": [
+    "Rayuela Editor contributors"
+  ],
+  "description": "WebAssembly bindings for Rayuela Editor",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "rayuela_wasm_bg.wasm",
+    "rayuela_wasm.js",
+    "rayuela_wasm.d.ts"
+  ],
+  "main": "rayuela_wasm.js",
+  "types": "rayuela_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

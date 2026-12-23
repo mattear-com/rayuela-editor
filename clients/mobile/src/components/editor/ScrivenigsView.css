@@ -1,0 +1,198 @@
+/* =========================================================
+   Scrivenings View – Continuous manuscript editing surface
+   Uses the app's global CSS variables for full dark/light mode support.
+   ========================================================= */
+
+.scrivenings-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--color-bg);
+}
+
+/* Floating header — bar at top */
+.scrivenings-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-bg-secondary);
+    backdrop-filter: blur(12px);
+    z-index: 5;
+    flex-shrink: 0;
+}
+
+.scrivenings-header-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: var(--color-text);
+}
+
+.scrivenings-folder-name {
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.scrivenings-stats {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+}
+
+.scrivenings-header-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.scrivenings-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.scrivenings-toggle:hover {
+    background: var(--color-bg-card);
+    color: var(--color-text);
+}
+
+.scrivenings-toggle.active {
+    background: rgba(139, 92, 246, 0.15);
+    color: var(--color-primary);
+}
+
+/* Scrollable manuscript area */
+.scrivenings-scroll {
+    flex: 1;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+.scrivenings-manuscript {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 32px 120px;
+}
+
+/* Individual section */
+.scrivenings-section {
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.scrivenings-section.active {
+    border-radius: 4px;
+}
+
+.scrivenings-section.active::before {
+    content: '';
+    position: absolute;
+    left: -16px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--color-primary);
+    border-radius: 2px;
+    opacity: 0.5;
+    animation: scrivFadeIn 0.3s ease;
+}
+
+@keyframes scrivFadeIn {
+    from {
+        opacity: 0;
+        transform: scaleY(0.3);
+    }
+
+    to {
+        opacity: 0.5;
+        transform: scaleY(1);
+    }
+}
+
+/* Section separator */
+.scrivenings-separator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0 16px;
+    user-select: none;
+}
+
+.scrivenings-separator-line {
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+}
+
+.scrivenings-separator-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    background: var(--color-bg-card);
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.scrivenings-separator-label:hover {
+    background: rgba(139, 92, 246, 0.15);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.scrivenings-word-count {
+    color: var(--color-text-muted);
+    font-size: 0.68rem;
+    font-weight: 400;
+}
+
+/* Editor content inside sections */
+.scrivenings-editor-content {
+    outline: none;
+    min-height: 40px;
+}
+
+.scrivenings-editor-content p {
+    margin: 0.5em 0;
+}
+
+/* Empty state */
+.scrivenings-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 12px;
+    color: var(--color-text-muted);
+    text-align: center;
+    padding: 40px;
+}
+
+.scrivenings-empty h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0;
+}
+
+.scrivenings-empty p {
+    font-size: 0.85rem;
+    max-width: 300px;
+    margin: 0;
+}

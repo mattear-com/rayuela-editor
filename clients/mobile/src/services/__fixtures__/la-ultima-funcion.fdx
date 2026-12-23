@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<FinalDraft DocumentType="Script" Template="No" Version="5">
+  <Content>
+    <Paragraph Type="Transition" Alignment="Left">
+      <Text>FUNDIDO DESDE NEGRO:</Text>
+    </Paragraph>
+    <Paragraph Number="1" Type="Scene Heading">
+      <SceneProperties Length="1 2/8" Page="1" Title="El teatro vacío" Color="#FFFF00000000">
+        <Summary>
+          <Paragraph Alignment="Left" FirstIndent="0.00" Leading="Regular" LeftIndent="0.00" RightIndent="0.00" SpaceBefore="0" Spacing="1" StartsNewPage="No">
+            <Text>Íñigo descubre que el teatro cerrará mañana.</Text>
+          </Paragraph>
+          <Paragraph Alignment="Left" FirstIndent="0.00" Leading="Regular" LeftIndent="0.00" RightIndent="0.00" SpaceBefore="0" Spacing="1" StartsNewPage="No">
+            <Text>Begoña le oculta la carta del dueño.</Text>
+          </Paragraph>
+        </Summary>
+      </SceneProperties>
+      <Text>INT. TEATRO COLÓN - CAMARÍN - NOCHE</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <ScriptNote ID="1">
+        <Paragraph>
+          <Text>¿Conviene mostrar antes el cartel de "Última función"?</Text>
+        </Paragraph>
+      </ScriptNote>
+      <Text>ÍÑIGO (60), actor de reparto, se quita el maquillaje frente a un espejo rajado.  Detrás, </Text>
+      <Text Style="Bold">un afiche</Text>
+      <Text> de </Text>
+      <Text Style="Bold+Italic+Underline">«La vida es sueño»</Text>
+      <Text> &amp; una foto de 1987 &lt;sin marco&gt;.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>Íñigo</Text>
+    </Paragraph>
+    <Paragraph Type="Parenthetical">
+      <Text>(sin mirarla)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>¿Otra vez vos, Begoña? ¡Ya te dije que </Text>
+      <Text Style="Italic">no</Text>
+      <Text> pienso firmar!</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>BEGOÑA (V.O.)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>Nadie te pidió que firmaras, viejo cabrón.
+Solo que escuches.</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>Begoña entra. Trae una carta </Text>
+      <Text Style="Strikeout">abierta</Text>
+      <Text> cerrada con lacre </Text>
+      <Text Color="#CCCC00000000">rojo</Text>
+      <Text>.</Text>
+    </Paragraph>
+    <Paragraph>
+      <DualDialogue>
+        <Paragraph Type="Character">
+          <Text>ÍÑIGO</Text>
+        </Paragraph>
+        <Paragraph Type="Dialogue">
+          <Text>¡No la abras!</Text>
+        </Paragraph>
+        <Paragraph Type="Character">
+          <Text>BEGOÑA (CONT'D)</Text>
+        </Paragraph>
+        <Paragraph Type="Parenthetical">
+          <Text>(a la vez)</Text>
+        </Paragraph>
+        <Paragraph Type="Dialogue">
+          <Text>¡Ya la abrí!</Text>
+        </Paragraph>
+      </DualDialogue>
+    </Paragraph>
+    <Paragraph Type="Shot">
+      <Text>primer plano - el sello de lacre</Text>
+    </Paragraph>
+    <Paragraph Type="Action" Alignment="Center">
+      <Text Style="AllCaps">Clausurado</Text>
+    </Paragraph>
+    <Paragraph Type="Transition">
+      <Text>CORTE A:</Text>
+    </Paragraph>
+    <Paragraph Number="2A" Type="Scene Heading" StartsNewPage="Yes">
+      <SceneProperties Length="3/8" Page="2" Title=""/>
+      <Text>EXT. AVENIDA CORRIENTES - AMANECER</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <Text>La marquesina se apaga letra por letra. Un NIÑO mira desde la vereda.</Text>
+    </Paragraph>
+    <Paragraph Type="General">
+      <Text>Nota de producción: rodar en junio.</Text>
+    </Paragraph>
+    <Paragraph Type="Lyrics">
+      <Text>adiós, muchachos</Text>
+    </Paragraph>
+    <Paragraph Type="Outline 1">
+      <Text>Acto segundo</Text>
+    </Paragraph>
+    <Paragraph Type="Transition">
+      <Text>FUNDIDO A NEGRO.</Text>
+    </Paragraph>
+  </Content>
+  <HeaderAndFooter FooterFirstPage="Yes" FooterVisible="No" HeaderFirstPage="No" HeaderVisible="Yes" StartingPage="1">
+    <Header>
+      <Paragraph Alignment="Right">
+        <DynamicLabel Type="Page #"/>
+        <Text>.</Text>
+      </Paragraph>
+    </Header>
+  </HeaderAndFooter>
+  <ElementSettings Type="Action">
+    <FontSpec AdornmentStyle="0" Background="#FFFFFFFFFFFF" Color="#000000000000" Font="Courier Final Draft" RevisionID="0" Size="12" Style=""/>
+    <ParagraphSpec Alignment="Left" FirstIndent="0.00" Leading="Regular" LeftIndent="1.50" RightIndent="7.50" SpaceBefore="12" Spacing="1" StartsNewPage="No"/>
+    <Behavior PaginateAs="Action" ReturnKey="Action" Shortcut="2"/>
+  </ElementSettings>
+  <TitlePage>
+    <Content>
+      <Paragraph Alignment="Center">
+        <Text></Text>
+      </Paragraph>
+      <Paragraph Alignment="Center">
+        <Text Style="AllCaps+Underline">La Última Función</Text>
+      </Paragraph>
+      <Paragraph Alignment="Center">
+        <Text></Text>
+      </Paragraph>
+      <Paragraph Alignment="Center">
+        <Text>Escrito por</Text>
+      </Paragraph>
+      <Paragraph Alignment="Center">
+        <Text>Julián Peñalba Güiraldes</Text>
+      </Paragraph>
+      <Paragraph Alignment="Center">
+        <Text>Basado en la novela de Ángela Ibáñez</Text>
+      </Paragraph>
+      <Paragraph Alignment="Right">
+        <Text>Tercera versión - 14 de marzo de 2026</Text>
+      </Paragraph>
+      <Paragraph Alignment="Left">
+        <Text>Julián Peñalba</Text>
+      </Paragraph>
+      <Paragraph Alignment="Left">
+        <Text>julian@example.com</Text>
+      </Paragraph>
+    </Content>
+  </TitlePage>
+  <SmartType>
+    <Characters>
+      <Character>ÍÑIGO</Character>
+      <Character>BEGOÑA</Character>
+    </Characters>
+  </SmartType>
+</FinalDraft>

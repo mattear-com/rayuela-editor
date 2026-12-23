@@ -1,0 +1,577 @@
+/*
+ * Professional shell — a calm layer over the app chrome.
+ *
+ * Loaded last. It only restyles the frame around the text (top bar, binder, toolbars,
+ * inspector, status line): neutral surfaces, one accent used for the current selection
+ * and primary actions, controls that stay out of the way until they are needed.
+ * The manuscript itself keeps the user's typography settings.
+ */
+
+/* ── Tokens ─────────────────────────────────────────────────────── */
+
+html:root {
+  --color-bg: #131416;
+  --color-bg-secondary: #17181b;
+  --color-bg-card: #1e1f23;
+  --color-text: #e7e5e0;
+  --color-text-muted: #8f8e8a;
+  --color-border: #26272c;
+  --color-primary: #8b7cf0;
+  --color-primary-light: #a99df5;
+
+  --shell-hover: rgba(255, 255, 255, 0.05);
+  --shell-active: rgba(255, 255, 255, 0.08);
+  --shell-icon: #7d7c79;
+  --shell-radius: 6px;
+}
+
+html.light,
+html[data-theme='light'] {
+  --color-bg: #fbfaf8;
+  --color-bg-secondary: #f4f3f0;
+  --color-bg-card: #eceae6;
+  --color-text: #1d1c1a;
+  --color-text-muted: #6f6d68;
+  --color-border: #e3e1dc;
+  --color-primary: #6d5ce0;
+  --color-primary-light: #5646c4;
+
+  --shell-hover: rgba(0, 0, 0, 0.045);
+  --shell-active: rgba(0, 0, 0, 0.075);
+  --shell-icon: #8a8883;
+}
+
+html * {
+  scrollbar-color: rgba(128, 128, 128, 0.28) transparent;
+}
+
+html ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html ::-webkit-scrollbar-thumb,
+html.light ::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.28);
+}
+
+html ::-webkit-scrollbar-thumb:hover,
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.45);
+}
+
+/* ── Top bar ────────────────────────────────────────────────────── */
+
+html .top-bar {
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: none;
+}
+
+/* ── Binder ─────────────────────────────────────────────────────── */
+
+html .binder-root-node {
+  background: transparent;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  min-height: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+html .binder-root-node .binder-root-name {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+html .binder-root-node svg {
+  color: var(--shell-icon);
+}
+
+html .binder-item-mobile {
+  background: transparent;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  min-height: 30px;
+  gap: 6px;
+  border: 0;
+  transition: background-color 0.12s ease;
+}
+
+html .binder-item-mobile:hover {
+  background: var(--shell-hover);
+}
+
+html .binder-item-mobile.selected,
+html .binder-item-mobile.active {
+  background: var(--shell-active);
+  box-shadow: inset 2px 0 0 var(--color-primary);
+}
+
+html .binder-item-mobile .node-title {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--color-text);
+  line-height: 1.35;
+}
+
+html .binder-item-mobile.selected .node-title,
+html .binder-item-mobile.active .node-title {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+html .binder-item-mobile.folder > .node-title {
+  font-weight: 500;
+}
+
+/* Icons are quiet; only the open document is tinted */
+html .binder-item-mobile svg {
+  color: var(--shell-icon) !important;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+html .binder-item-mobile.selected .node-icon svg {
+  color: var(--color-primary-light) !important;
+}
+
+html .binder-item-mobile .more-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+}
+
+html .binder-item-mobile .more-btn:hover {
+  background: var(--shell-active);
+  color: var(--color-text);
+}
+
+/* Row actions appear when the row is pointed at (always there on touch screens) */
+@media (hover: hover) {
+  html .binder-item-mobile .drag-handle,
+  html .binder-item-mobile .more-btn,
+  html .binder-root-node .more-btn {
+    opacity: 0;
+    transition: opacity 0.12s ease;
+  }
+
+  html .binder-item-mobile:hover .drag-handle {
+    opacity: 0.45;
+  }
+
+  html .binder-item-mobile:hover .more-btn,
+  html .binder-item-mobile:focus-within .more-btn,
+  html .binder-item-mobile .more-btn[aria-expanded='true'],
+  html .binder-root-node:hover .more-btn,
+  html .binder-root-node:focus-within .more-btn {
+    opacity: 1;
+  }
+}
+
+html .binder-stats {
+  background: transparent !important;
+  font-size: 0.6875rem !important;
+  padding: 5px 10px !important;
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Editor toolbar ─────────────────────────────────────────────── */
+
+html .mobile-editor-toolbar {
+  background: var(--color-bg);
+  box-shadow: none;
+  border-bottom: 1px solid var(--color-border);
+  padding: 4px 8px;
+  gap: 1px;
+}
+
+html .mobile-editor-toolbar button {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--shell-radius);
+  color: var(--shell-icon);
+  background: transparent;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+html .mobile-editor-toolbar button svg {
+  width: 15px;
+  height: 15px;
+}
+
+html .mobile-editor-toolbar button:hover:not(:disabled) {
+  background: var(--shell-hover);
+  color: var(--color-text);
+}
+
+html .mobile-editor-toolbar button.is-active {
+  background: var(--shell-active);
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+html .mobile-editor-toolbar .toolbar-divider {
+  background: var(--color-border);
+  opacity: 1;
+  height: 16px;
+  margin: 0 5px;
+}
+
+html .mobile-editor-toolbar select {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-text-muted);
+  border-radius: var(--shell-radius);
+  font-size: 0.75rem;
+}
+
+html .mobile-editor-toolbar select:hover {
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+/* ── Writing surface ────────────────────────────────────────────── */
+
+/* The desk is the app background; the page is a quiet sheet on it */
+html[data-theme] .editor-scroller {
+  background-color: var(--color-bg);
+  background-image: none;
+}
+
+html[data-theme='dark'] .editor-scroller > .tiptap,
+html[data-theme='dark'] .editor-scroller > .ProseMirror {
+  --editor-paper-bg: #191a1d;
+  box-shadow: 0 0 0 1px var(--color-border);
+  border-radius: 4px;
+}
+
+html[data-theme='light'] .editor-scroller {
+  background-color: var(--color-bg-secondary);
+}
+
+html[data-theme='light'] .editor-scroller > .tiptap,
+html[data-theme='light'] .editor-scroller > .ProseMirror {
+  --editor-paper-bg: #ffffff;
+  box-shadow: 0 0 0 1px var(--color-border), 0 1px 2px rgba(0, 0, 0, 0.04);
+  border-radius: 4px;
+}
+
+/* ── Inspector (right panel) ────────────────────────────────────── */
+
+html .context-tabs-mobile {
+  background: var(--color-bg);
+  padding: 5px 8px;
+  gap: 2px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+html .context-tab-mobile {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--shell-radius);
+  color: var(--shell-icon);
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0;
+  justify-content: center;
+  box-shadow: none;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+html .context-tab-mobile svg {
+  width: 16px;
+  height: 16px;
+}
+
+html .context-tab-mobile:hover {
+  background: var(--shell-hover);
+  color: var(--color-text);
+}
+
+html .context-tab-mobile.active {
+  background: var(--shell-active);
+  border-color: transparent;
+  color: var(--color-text);
+}
+
+html .doc-info-panel .info-section {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: 18px;
+}
+
+html .doc-info-panel .info-section h4 {
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 7px;
+}
+
+html .doc-info-panel .info-section h4 svg {
+  display: none;
+}
+
+html .doc-info-panel input[type='text'],
+html .doc-info-panel select,
+html .doc-info-panel textarea {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--shell-radius);
+  font-size: 0.8125rem;
+  color: var(--color-text);
+}
+
+html .doc-info-panel input[type='text']:focus,
+html .doc-info-panel select:focus,
+html .doc-info-panel textarea:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+/* ── Floating shortcuts ─────────────────────────────────────────── */
+
+html .floating-toolbar {
+  background: var(--color-bg-card) !important;
+  border-color: var(--color-border) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18) !important;
+}
+
+@media (hover: hover) {
+  html .floating-toolbar:not(:hover):not(:focus-within) {
+    opacity: 0.5 !important;
+  }
+}
+
+html .floating-toolbar .floating-toolbar-btn {
+  color: var(--color-text-muted);
+}
+
+html .floating-toolbar .floating-toolbar-btn:hover {
+  color: var(--color-text);
+  background: var(--shell-hover);
+}
+
+/* ── Panels ─────────────────────────────────────────────────────── */
+
+html .panel-left,
+html .panel-right {
+  background: var(--color-bg-secondary);
+}
+
+html .panel-center {
+  background: var(--color-bg);
+}
+
+/* ── Start screen ───────────────────────────────────────────────── */
+
+html .start-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+  padding: 24px;
+  text-align: center;
+}
+
+html .start-screen h1 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+html .start-screen p {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  max-width: 34ch;
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
+html .start-screen .start-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 260px;
+}
+
+html .start-screen .start-actions button {
+  padding: 10px 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+html .start-screen .start-actions button:hover {
+  background: var(--shell-hover);
+}
+
+html .start-screen .start-actions button.primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+html .start-screen .start-actions button.primary:hover {
+  background: var(--color-primary-light);
+  border-color: var(--color-primary-light);
+}
+
+html.light .start-screen .start-actions button.primary:hover {
+  color: #fff;
+}
+
+html :focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--color-primary) 70%, transparent);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html .binder-item-mobile,
+  html .mobile-editor-toolbar button,
+  html .context-tab-mobile {
+    transition: none;
+  }
+}
+
+/* ── Inspector controls ─────────────────────────────────────────── */
+
+html .doc-info-panel .bg-type-row {
+  display: flex;
+  gap: 0;
+  padding: 2px;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--shell-radius);
+}
+
+html .doc-info-panel .bg-type-btn {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 5px 6px;
+  box-shadow: none;
+}
+
+html .doc-info-panel .bg-type-btn.active {
+  background: var(--color-bg-card);
+  color: var(--color-text);
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+
+/* ── Small things ───────────────────────────────────────────────── */
+
+html .doc-info-panel .info-section h4 {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+html.light .doc-info-panel .bg-type-btn.active {
+  background: #ffffff;
+}
+
+/* Save state: a quiet line of text, not a badge */
+html .top-bar .save-status {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  padding: 0 4px;
+}
+
+/* Panel handles show up when the pointer is near the edge */
+@media (hover: hover) {
+  html .panel-divider-btn {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  html .panel-container:hover .panel-divider-btn {
+    opacity: 0.35;
+  }
+
+  html .panel-divider-btn:hover,
+  html .panel-divider-btn:focus-visible {
+    opacity: 1 !important;
+  }
+}
+
+html .editor-toolbar-scroll-btn {
+  background: var(--color-bg);
+  border-color: transparent;
+  color: var(--shell-icon);
+  box-shadow: none;
+}
+
+html .editor-toolbar-scroll-btn:hover {
+  color: var(--color-text);
+  background: var(--color-bg-card);
+}
+
+/* ── Touch screens keep comfortable targets ─────────────────────── */
+
+@media (pointer: coarse) {
+  html .binder-item-mobile {
+    min-height: 44px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  html .binder-item-mobile .node-title {
+    font-size: 0.9375rem;
+  }
+
+  html .binder-item-mobile .more-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  html .mobile-editor-toolbar button {
+    width: 36px;
+    height: 36px;
+  }
+
+  html .context-tab-mobile {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+}
+
+/* Links in the manuscript follow the theme instead of the browser's default blue */
+html[data-theme='dark'] .editor-scroller .ProseMirror a {
+  color: #b3a8f7;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+html[data-theme='light'] .editor-scroller .ProseMirror a {
+  color: #5646c4;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}

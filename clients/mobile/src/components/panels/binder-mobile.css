@@ -1,0 +1,590 @@
+/* Binder Panel Mobile Styles */
+
+.binder-panel-full {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--color-bg);
+}
+
+/* Project Root Node */
+.binder-root-node {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--color-bg-secondary);
+    border-bottom: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease;
+}
+
+.binder-root-node:hover {
+    background: rgba(139, 92, 246, 0.08);
+}
+
+.binder-root-node:active {
+    background: rgba(139, 92, 246, 0.15);
+}
+
+.binder-root-icon {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.binder-root-name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+}
+
+/* "..." button on project root */
+.binder-root-more {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+
+.binder-root-more:hover {
+    color: var(--color-primary);
+}
+
+.binder-root-more:active {
+    background: var(--color-bg-card);
+    color: var(--color-primary);
+}
+
+/* Project-level context menu dropdown */
+.binder-project-menu {
+    position: absolute;
+    top: 44px;
+    left: 12px;
+    right: 12px;
+    min-width: 200px;
+    max-width: 280px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    padding: 8px;
+    z-index: 999;
+    animation: menuSlideIn 0.15s ease;
+}
+
+.binder-project-menu button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.binder-project-menu button:active {
+    background: var(--color-bg-secondary);
+}
+
+.binder-project-menu button.danger {
+    color: var(--color-danger);
+}
+
+.binder-project-menu .menu-divider {
+    height: 1px;
+    background: var(--color-border);
+    margin: 6px 0;
+}
+
+/* Quick Actions Bar */
+.binder-quick-actions {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--color-bg-secondary);
+    border-bottom: 1px solid var(--color-border);
+    flex-shrink: 0;
+}
+
+.quick-action-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quick-action-btn:active {
+    transform: scale(0.96);
+    background: rgba(139, 92, 246, 0.1);
+    border-color: var(--color-primary);
+}
+
+.quick-action-btn svg {
+    flex-shrink: 0;
+}
+
+/* Tree Scroll Area */
+.binder-tree-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Binder Node */
+.binder-node {
+    position: relative;
+}
+
+.binder-item-mobile {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    min-height: 44px;
+    background: var(--color-bg);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+    border-left: 3px solid transparent;
+    /* Reserve space for selection indicator */
+    color: var(--color-text);
+    cursor: pointer;
+    transition: background 0.15s ease;
+    position: relative;
+}
+
+.binder-item-mobile:active {
+    background: var(--color-bg-secondary);
+}
+
+.binder-item-mobile.selected {
+    background: rgba(139, 92, 246, 0.08);
+    border-left-color: var(--color-primary);
+}
+
+/* Drag Handle */
+.drag-handle {
+    display: flex;
+    align-items: center;
+    color: var(--color-text-muted);
+    opacity: 0.3;
+    cursor: grab;
+    margin-right: -4px;
+}
+
+/* Expand Button */
+.expand-btn {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+
+.expand-btn:active {
+    background: var(--color-bg-card);
+}
+
+.expand-placeholder {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+/* Node Icon */
+.node-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+}
+
+.binder-item-mobile.folder .node-icon {
+    color: #f59e0b;
+    /* Amber/Yellow for folders */
+}
+
+.binder-item-mobile.document .node-icon {
+    color: #a78bfa;
+    /* Light purple for documents */
+}
+
+/* Custom emoji icon for folders */
+.folder-emoji-icon {
+    font-size: 1.125rem;
+    line-height: 1;
+}
+
+.binder-item-mobile.selected .node-icon {
+    color: var(--color-primary);
+}
+
+/* Node Title */
+.node-title {
+    flex: 1;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.binder-item-mobile.selected .node-title {
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/* Edit Input */
+.edit-input {
+    flex: 1;
+    padding: 4px 8px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-primary);
+    border-radius: 6px;
+    color: var(--color-text);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    outline: none;
+}
+
+/* Bookmark Indicator */
+.bookmark-indicator {
+    color: var(--color-warning);
+    flex-shrink: 0;
+    fill: currentColor;
+}
+
+/* Active Document Dot */
+.active-doc-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8b5cf6;
+    flex-shrink: 0;
+    box-shadow: 0 0 6px rgba(139, 92, 246, 0.5);
+}
+
+/* More Button */
+.more-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+
+.more-btn:active {
+    background: var(--color-bg-card);
+    color: var(--color-primary);
+}
+
+/* Context Menu */
+.context-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: transparent;
+    z-index: 998;
+}
+
+.context-menu-mobile {
+    position: fixed;
+    min-width: 200px;
+    max-width: calc(100vw - 32px);
+    /* max-height is set dynamically via inline style */
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    padding: 8px;
+    z-index: 999;
+    animation: menuSlideIn 0.15s ease;
+}
+
+@keyframes menuSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animation for upward-opening menu */
+@keyframes menuSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.context-menu-mobile.open-upward {
+    animation: menuSlideUp 0.15s ease;
+}
+
+.context-menu-mobile button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.context-menu-mobile button:active {
+    background: var(--color-bg-secondary);
+}
+
+.context-menu-mobile button.danger {
+    color: var(--color-danger);
+}
+
+.context-menu-mobile .menu-divider {
+    height: 1px;
+    background: var(--color-border);
+    margin: 6px 0;
+}
+
+/* Children Container */
+.binder-children {
+    position: relative;
+}
+
+.empty-folder {
+    padding: 8px 16px;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+/* Stats Footer */
+.binder-stats {
+    padding: 8px 16px;
+    background: var(--color-bg-secondary);
+    border-top: 1px solid var(--color-border);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* Move To Modal - Folder List */
+.move-folder-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.move-folder-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    color: var(--color-text);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.move-folder-item:active {
+    transform: scale(0.98);
+    background: rgba(139, 92, 246, 0.1);
+    border-color: var(--color-primary);
+}
+
+.move-folder-item svg {
+    color: #f59e0b;
+    flex-shrink: 0;
+}
+
+/* ==================== Drag and Drop Styles ==================== */
+
+/* Dragging state */
+.binder-node.dragging {
+    opacity: 0.5;
+}
+
+.binder-node.dragging .binder-item-mobile {
+    background: var(--color-bg-secondary);
+    border: 1px dashed var(--color-primary);
+}
+
+/* Drag handle hover */
+.drag-handle:hover {
+    opacity: 1 !important;
+    color: var(--color-primary);
+}
+
+.binder-item-mobile:hover .drag-handle {
+    opacity: 0.6;
+}
+
+/* Active grab cursor when dragging */
+.binder-item-mobile[draggable="true"] {
+    cursor: grab;
+}
+
+.binder-item-mobile[draggable="true"]:active {
+    cursor: grabbing;
+}
+
+/* Drop indicators */
+.drop-indicator {
+    position: relative;
+    height: 2px;
+    background: var(--color-primary);
+    margin: 0 16px;
+    border-radius: 1px;
+    z-index: 10;
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.5);
+    animation: dropPulse 0.8s infinite;
+}
+
+@keyframes dropPulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.drop-indicator::before,
+.drop-indicator::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.drop-indicator::before {
+    left: -4px;
+}
+
+.drop-indicator::after {
+    right: -4px;
+}
+
+/* Drop inside folder highlight */
+.binder-item-mobile.drop-inside {
+    background: rgba(139, 92, 246, 0.15) !important;
+    border: 1px solid var(--color-primary) !important;
+    border-radius: 8px;
+}
+
+.binder-item-mobile.drop-inside .node-icon {
+    color: var(--color-primary) !important;
+    transform: scale(1.1);
+    transition: transform 0.15s ease;
+}
+
+/* Touch-friendly: larger touch area for drag handle on mobile */
+@media (pointer: coarse) {
+    .drag-handle {
+        padding: 8px;
+        margin: -8px;
+        margin-right: -4px;
+    }
+}
+
+/* Root drop zones */
+.root-drop-zone {
+    padding: 12px 16px;
+    margin: 8px 16px;
+    border: 2px dashed var(--color-border);
+    border-radius: 10px;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+.root-drop-zone:hover,
+.root-drop-zone.active {
+    border-color: var(--color-primary);
+    background: rgba(139, 92, 246, 0.1);
+    color: var(--color-primary);
+}

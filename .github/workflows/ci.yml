@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  frontend:
+    name: Tipos, tests y build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: clients/mobile/package-lock.json
+
+      - name: Instalar dependencias
+        run: cd clients/mobile && npm ci
+
+      - name: Tests
+        run: cd clients/mobile && npx vitest run
+
+      - name: Build (incluye chequeo de tipos)
+        run: cd clients/mobile && npm run build
+
+  rust:
+    name: Crates de Rust
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Tests
+        run: cargo test --workspace

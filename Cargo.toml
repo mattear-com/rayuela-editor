@@ -1,0 +1,49 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rayuela-core",
+    "crates/rayuela-wasm",
+]
+# Tauri crates excluded - built separately per platform
+exclude = [
+    "clients/desktop/src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Rayuela Editor contributors"]
+license = "MIT"
+
+[workspace.dependencies]
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Core utilities
+uuid = { version = "1.0", features = ["v4", "serde", "js"] }
+chrono = { version = "0.4", features = ["serde"] }
+thiserror = "1.0"
+
+# SQLite
+rusqlite = { version = "0.31", features = ["bundled"] }
+
+# WASM
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = "0.3"
+console_error_panic_hook = "0.1"
+
+# Testing
+proptest = "1.4"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.release-wasm]
+inherits = "release"
+opt-level = "z"

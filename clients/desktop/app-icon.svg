@@ -1,0 +1,18 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="100" fill="url(#bg)"/>
+  <g fill="white">
+    <!-- Book shape -->
+    <path d="M380 120H260c-11 0-20 9-20 20v232c0 11 9 20 20 20h120c11 0 20-9 20-20V140c0-11-9-20-20-20zM360 352H280V160h80v192z"/>
+    <path d="M252 120H132c-11 0-20 9-20 20v232c0 11 9 20 20 20h120c11 0 20-9 20-20V140c0-11-9-20-20-20zM232 352H152V160h80v192z"/>
+    <!-- Pen -->
+    <path d="M430 380l-50-50 20-20 50 50-20 20z"/>
+    <path d="M390 340l40-120-20 0-40 100 20 20z"/>
+    <circle cx="450" cy="400" r="12"/>
+  </g>
+</svg>

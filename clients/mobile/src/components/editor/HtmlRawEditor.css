@@ -1,0 +1,61 @@
+.html-raw-editor {
+    flex: 1;
+    overflow: auto;
+    min-height: 0;
+}
+
+.html-raw-editor .cm-editor {
+    height: 100%;
+    font-family: 'Fira Code', 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+.html-raw-editor .cm-editor.cm-focused {
+    outline: none;
+}
+
+.html-raw-editor .cm-scroller {
+    padding: 8px 0;
+}
+
+.html-raw-editor .cm-gutters {
+    background: var(--color-surface, #1e1e2e);
+    border-right: 1px solid var(--color-border, #333);
+    color: var(--color-text-muted, #666);
+}
+
+.html-raw-editor .cm-activeLineGutter {
+    background: var(--color-surface-hover, #2a2a3e);
+}
+
+.html-raw-editor .cm-activeLine {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Light theme overrides (when oneDark is not active) */
+:root[data-theme="light"] .html-raw-editor .cm-editor {
+    background: #fafafa;
+    color: #333;
+}
+
+:root[data-theme="light"] .html-raw-editor .cm-gutters {
+    background: #f0f0f0;
+    border-right: 1px solid #ddd;
+    color: #999;
+}
+
+:root[data-theme="light"] .html-raw-editor .cm-activeLineGutter {
+    background: #e8e8e8;
+}
+
+:root[data-theme="light"] .html-raw-editor .cm-activeLine {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+/* HTML mode indicator in toolbar */
+.html-mode-active {
+    background: var(--color-accent, #8b5cf6) !important;
+    color: white !important;
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+}

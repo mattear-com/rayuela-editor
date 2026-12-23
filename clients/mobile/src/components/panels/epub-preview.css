@@ -1,0 +1,876 @@
+/* EPUB preview & publishing panel.
+   Every class is prefixed with epv- so nothing leaks into the rest of the app. */
+
+.epv-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    overflow: hidden;
+    font-size: 13px;
+    container-type: inline-size;
+    container-name: epv;
+}
+
+/* The panel is often a narrow side column */
+@container epv (max-width: 340px) {
+    .epv-title {
+        display: none;
+    }
+
+    .epv-toolbar .epv-primary-btn {
+        margin-left: auto;
+    }
+}
+
+.epv-spin {
+    animation: epv-spin 0.9s linear infinite;
+}
+
+@keyframes epv-spin {
+    to { transform: rotate(360deg); }
+}
+
+.epv-hint {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--color-text-secondary);
+}
+
+.epv-hint.is-error {
+    color: var(--color-danger, #ef4444);
+}
+
+/* ── Folder picker ── */
+
+.epv-picker {
+    padding: 20px 16px;
+    overflow-y: auto;
+}
+
+.epv-picker h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.epv-picker .epv-hint {
+    margin-bottom: 14px;
+}
+
+.epv-empty {
+    margin: 32px 0;
+    text-align: center;
+    color: var(--color-text-secondary);
+}
+
+.epv-folder-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.epv-folder {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.epv-folder:last-child {
+    border-bottom: 0;
+}
+
+.epv-folder:hover,
+.epv-folder:focus-visible {
+    background: var(--color-bg-hover, rgba(128, 128, 128, 0.12));
+    outline: none;
+}
+
+.epv-folder-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.epv-folder-count {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+}
+
+.epv-folder svg {
+    color: var(--color-text-secondary);
+    flex-shrink: 0;
+}
+
+/* ── Toolbar ── */
+
+.epv-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--color-border);
+    flex-shrink: 0;
+}
+
+.epv-title {
+    flex: 1;
+    min-width: 0;
+    padding: 0 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+}
+
+.epv-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+}
+
+.epv-icon-btn:hover:not(:disabled),
+.epv-icon-btn.is-active {
+    background: var(--color-bg-hover, rgba(128, 128, 128, 0.14));
+    color: var(--color-text-primary);
+}
+
+.epv-icon-btn:focus-visible,
+.epv-primary-btn:focus-visible,
+.epv-link-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+}
+
+.epv-icon-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.epv-icon-btn.epv-stale {
+    color: var(--color-warning, #f59e0b);
+}
+
+.epv-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    margin-left: 6px;
+    padding: 0 12px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 6px;
+    background: var(--color-primary);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.epv-primary-btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+}
+
+.epv-primary-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.epv-badge {
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.28);
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+}
+
+.epv-link-btn {
+    padding: 2px 4px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--color-primary);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.epv-link-btn:hover:not(:disabled) {
+    text-decoration: underline;
+}
+
+.epv-link-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* ── Body: reader + overlays ── */
+
+.epv-body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+}
+
+.epv-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+}
+
+.epv-stage {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--color-bg-tertiary, rgba(128, 128, 128, 0.08));
+}
+
+.epv-device {
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.35), 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+
+.epv-device.is-scroll {
+    overflow-y: auto;
+}
+
+.epv-device-phone {
+    border-radius: 18px;
+}
+
+.epv-sizer {
+    position: relative;
+    width: 100%;
+}
+
+.epv-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 0;
+    transform-origin: 0 0;
+    pointer-events: none;
+    background: transparent;
+}
+
+.epv-hit {
+    position: absolute;
+    inset: 0;
+}
+
+.epv-state {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px;
+    text-align: center;
+    color: var(--color-text-secondary);
+}
+
+.epv-state p {
+    margin: 0;
+    max-width: 320px;
+    line-height: 1.45;
+}
+
+.epv-state-title {
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+/* ── Popovers ── */
+
+.epv-popover {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    z-index: 6;
+    width: min(320px, calc(100% - 16px));
+    max-height: calc(100% - 12px);
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-bg-card, var(--color-bg-secondary));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.epv-popover-left {
+    right: auto;
+    left: 8px;
+}
+
+.epv-popover h4 {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+}
+
+.epv-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+}
+
+.epv-row-label {
+    flex: 0 0 96px;
+    color: var(--color-text-secondary);
+    font-size: 12px;
+}
+
+.epv-row-control {
+    flex: 1 1 170px;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.epv-popover select,
+.epv-popover input[type="text"],
+.epv-field input,
+.epv-field select,
+.epv-field textarea {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    font: inherit;
+}
+
+.epv-popover select:focus-visible,
+.epv-popover input:focus-visible,
+.epv-field input:focus-visible,
+.epv-field select:focus-visible,
+.epv-field textarea:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -1px;
+}
+
+.epv-seg {
+    flex: 1;
+    display: flex;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.epv-seg button {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 4px;
+    border: 0;
+    border-right: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.epv-seg button:last-child {
+    border-right: 0;
+}
+
+.epv-seg button:hover {
+    color: var(--color-text-primary);
+}
+
+.epv-seg button.is-active {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.epv-stepper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.epv-stepper button {
+    width: 34px;
+    height: 28px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-primary);
+    font: inherit;
+    cursor: pointer;
+}
+
+.epv-stepper button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.epv-stepper span {
+    min-width: 42px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.epv-swatches {
+    display: flex;
+    gap: 8px;
+}
+
+.epv-swatch {
+    width: 40px;
+    height: 28px;
+    border: 1px solid rgba(128, 128, 128, 0.5);
+    border-radius: 6px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.epv-swatch-light { background: #ffffff; color: #1c1c1c; }
+.epv-swatch-sepia { background: #f6eeda; color: #4a3b2a; }
+.epv-swatch-dark { background: #16171a; color: #d6d6d6; }
+
+.epv-swatch.is-active {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+}
+
+.epv-disclosure {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.epv-disclosure svg {
+    transform: rotate(-90deg);
+    transition: transform 0.15s ease;
+}
+
+.epv-disclosure.is-open svg {
+    transform: none;
+}
+
+.epv-disclosure:hover {
+    color: var(--color-text-primary);
+}
+
+.epv-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.epv-headings {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.epv-headings th {
+    padding: 0 4px 4px 0;
+    text-align: left;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+}
+
+.epv-headings td {
+    padding: 2px 4px 2px 0;
+}
+
+.epv-headings select {
+    padding: 4px 6px;
+}
+
+.epv-biu {
+    white-space: nowrap;
+}
+
+.epv-biu button {
+    width: 24px;
+    height: 26px;
+    margin-left: 2px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+.epv-biu button.is-active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+}
+
+.epv-biu-bold { font-weight: 700; }
+.epv-biu-italic { font-style: italic; }
+.epv-biu-underline { text-decoration: underline; }
+
+/* ── Table of contents ── */
+
+.epv-toc {
+    display: flex;
+    flex-direction: column;
+}
+
+.epv-toc-item {
+    display: block;
+    width: 100%;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-text-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.epv-toc-item.is-front {
+    color: var(--color-text-secondary);
+    font-size: 12px;
+}
+
+.epv-toc-item:hover {
+    background: var(--color-bg-hover, rgba(128, 128, 128, 0.14));
+}
+
+.epv-toc-item.is-active {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+/* ── Footer ── */
+
+.epv-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border-top: 1px solid var(--color-border);
+    flex-shrink: 0;
+}
+
+.epv-progress {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(128, 128, 128, 0.25);
+    overflow: hidden;
+}
+
+.epv-progress-bar {
+    height: 100%;
+    background: var(--color-primary);
+    transition: width 0.2s ease;
+}
+
+.epv-progress-label {
+    min-width: 34px;
+    font-size: 11px;
+    text-align: right;
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* ── Publish sheet ── */
+
+.epv-sheet {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-bg-secondary);
+}
+
+.epv-sheet-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 12px 10px 16px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.epv-sheet-header h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.epv-sheet-sub {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+}
+
+.epv-sheet-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 4px 16px 16px;
+}
+
+.epv-section {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.epv-section:last-child {
+    border-bottom: 0;
+}
+
+.epv-section h4 {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+}
+
+.epv-check-ok {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--color-success, #22c55e);
+}
+
+.epv-checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.epv-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+}
+
+.epv-check > svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.epv-check-error > svg { color: var(--color-danger, #ef4444); }
+.epv-check-warning > svg { color: var(--color-warning, #f59e0b); }
+.epv-check-info > svg { color: var(--color-text-secondary); }
+
+.epv-check-info .epv-check-text {
+    color: var(--color-text-secondary);
+}
+
+.epv-check-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.epv-details {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.epv-cover-field {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.epv-cover-thumb {
+    width: 84px;
+    height: 126px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--color-border);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.epv-cover-thumb.has-image {
+    border-style: solid;
+}
+
+.epv-cover-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.epv-cover-thumb span {
+    padding: 6px;
+}
+
+.epv-cover-thumb:hover {
+    border-color: var(--color-primary);
+}
+
+.epv-fields {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.epv-fields-more {
+    margin-top: 8px;
+}
+
+.epv-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex: 1;
+    min-width: 0;
+}
+
+.epv-field > span {
+    font-size: 11px;
+    color: var(--color-text-secondary);
+}
+
+.epv-field textarea {
+    resize: vertical;
+    line-height: 1.4;
+}
+
+.epv-field-row {
+    display: flex;
+    gap: 8px;
+}
+
+.epv-section > .epv-hint {
+    margin: 8px 0;
+}
+
+.epv-sheet-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-top: 1px solid var(--color-border);
+}
+
+.epv-export-msg {
+    flex: 1 1 180px;
+    min-width: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.epv-export-msg svg {
+    flex-shrink: 0;
+}
+
+.epv-export-msg.is-error {
+    color: var(--color-danger, #ef4444);
+    white-space: normal;
+}
+
+.epv-export-msg.is-ok {
+    color: var(--color-success, #22c55e);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .epv-progress-bar,
+    .epv-disclosure svg {
+        transition: none;
+    }
+}

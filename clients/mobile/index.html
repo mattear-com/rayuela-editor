@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <link rel="manifest" href="%BASE_URL%manifest.json" />
+    <link rel="apple-touch-icon" href="%BASE_URL%icon-256.png" />
+    <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
+    <title>Rayuela Editor</title>
+    <!-- Writer Fonts (self-hosted for offline PWA) -->
+    <link rel="stylesheet" href="%BASE_URL%fonts/fonts.css">
+</head>
+
+<body>
+    <!-- Apply theme BEFORE React loads to prevent flash -->
+    <script>
+        (function () {
+            // Try to get theme from localStorage (sync, fast)
+            try {
+                var stored = localStorage.getItem('rayuela-theme');
+                if (stored) {
+                    document.documentElement.setAttribute('data-theme', stored);
+                    if (stored === 'light') {
+                        document.documentElement.classList.add('light');
+                    }
+                } else {
+                    // Default to dark if no preference saved
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                }
+            } catch (e) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+        // Register Service Worker for PWA (web only: the desktop app ships its files)
+        if ('serviceWorker' in navigator && !('__TAURI_INTERNALS__' in window) && !('__TAURI__' in window)) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('%BASE_URL%sw.js', { scope: '%BASE_URL%' })
+                    .then(reg => console.log('SW registered:', reg.scope))
+                    .catch(err => console.log('SW registration failed:', err))
+            })
+        }
+    </script>
+</body>
+
+</html>
